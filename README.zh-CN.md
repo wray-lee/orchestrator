@@ -142,13 +142,17 @@ bunx github:wray-lee/orchestrator --path /你的自定义路径/skills
 
 ```
 orchestrator/
-├── SKILL.md              # 标准版主路由定义 (/orchestrator)
-├── SKILL.lite.md         # 轻量优化版主路由定义 (/orchestrator-lite)
+├── orchestrator/
+│   └── SKILL.md          # 标准版技能定义 (/orchestrator)
+├── orchestrator-lite/
+│   └── SKILL.md          # 轻量优化版技能定义 (/orchestrator-lite)
 ├── install.js            # bunx / npx 跨平台执行的干净安装器
 ├── package.json          # CLI 执行入口配置
 ├── LICENSE               # MIT 开源许可证
-├── assets/               # 矢量高清流程图
-│   └── orchestrator-flow.svg
+├── assets/               # 矢量高清架构流程与状态机图
+│   ├── lifecycle.svg
+│   ├── orchestrator-standard.svg
+│   └── orchestrator-lite.svg
 ├── README.md             # 英文文档 (English)
 ├── README.zh-CN.md       # 简体中文文档
 └── README.ja.md          # 日本語ドキュメント

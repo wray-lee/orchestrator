@@ -28,14 +28,14 @@ const srcDir = __dirname;
 console.log(`\x1b[36m📦 Installing Orchestrator (${variant}) for Claude Code...\x1b[0m`);
 console.log(`\x1b[90mTarget skills directory: ${skillsBaseDir}\x1b[0m\n`);
 
-function installSkill(subDir, srcFileName, label) {
-  const targetDir = path.join(skillsBaseDir, subDir);
+function installSkill(skillFolderName, label) {
+  const targetDir = path.join(skillsBaseDir, skillFolderName);
   fs.mkdirSync(targetDir, { recursive: true });
-  const srcFile = path.join(srcDir, srcFileName);
+  const srcFile = path.join(srcDir, skillFolderName, 'SKILL.md');
   const destFile = path.join(targetDir, 'SKILL.md');
 
   if (!fs.existsSync(srcFile)) {
-    console.error(`\x1b[31m✖ Error: source file ${srcFileName} not found in ${srcDir}\x1b[0m`);
+    console.error(`\x1b[31m✖ Error: source file not found at ${srcFile}\x1b[0m`);
     return false;
   }
 
@@ -45,11 +45,11 @@ function installSkill(subDir, srcFileName, label) {
 }
 
 if (variant === 'all' || variant === 'main') {
-  installSkill('orchestrator', 'SKILL.md', '/orchestrator (Standard)');
+  installSkill('orchestrator', '/orchestrator (Standard)');
 }
 
 if (variant === 'all' || variant === 'lite') {
-  installSkill('orchestrator-lite', 'SKILL.lite.md', '/orchestrator-lite (Token-Optimized)');
+  installSkill('orchestrator-lite', '/orchestrator-lite (Token-Optimized)');
 }
 
 console.log(`\n\x1b[32m✨ Clean installation complete! (Zero bloat, no .git or doc clutter)\x1b[0m`);

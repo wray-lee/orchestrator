@@ -7,8 +7,8 @@
   },
   "files": [
     "install.js",
-    "SKILL.md",
-    "SKILL.lite.md"
+    "orchestrator",
+    "orchestrator-lite"
   ],
   "license": "MIT"
 }

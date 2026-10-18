@@ -137,13 +137,17 @@ Claude Code ターミナルでプラグインをリロードします（また�
 
 ```
 orchestrator/
-├── SKILL.md              # 標準版スキル定義 (/orchestrator)
-├── SKILL.lite.md         # 軽量版スキル定義 (/orchestrator-lite)
+├── orchestrator/
+│   └── SKILL.md          # 標準版スキル定義 (/orchestrator)
+├── orchestrator-lite/
+│   └── SKILL.md          # 軽量版スキル定義 (/orchestrator-lite)
 ├── install.js            # bunx / npx 実行用クリーンインストーラー
 ├── package.json          # パッケージ定義
 ├── LICENSE               # MIT ライセンス
 ├── assets/               # 構成図SVG
-│   └── orchestrator-flow.svg
+│   ├── lifecycle.svg
+│   ├── orchestrator-standard.svg
+│   └── orchestrator-lite.svg
 ├── README.md             # 英語ドキュメント (English)
 ├── README.zh-CN.md       # 簡体字中国語ドキュメント
 └── README.ja.md          # 日本語ドキュメント
