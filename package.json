@@ -1,0 +1,14 @@
+{
+  "name": "orchestrator",
+  "version": "1.0.0",
+  "description": "Autonomous closed-loop engineering router for Claude Code",
+  "bin": {
+    "orchestrator": "./install.js"
+  },
+  "files": [
+    "install.js",
+    "SKILL.md",
+    "SKILL.lite.md"
+  ],
+  "license": "MIT"
+}
