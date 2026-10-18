@@ -19,7 +19,7 @@
 <br/>
 
 <p align="center">
-  <img src="assets/orchestrator-flow.svg" alt="Orchestrator 工作流架构图" width="100%" />
+  <img src="assets/orchestrator-standard.svg" alt="Orchestrator 架构概览图" width="100%" />
 </p>
 
 </div>
@@ -56,6 +56,20 @@
 | **上下文切片** | 注入完整规格文件与全量领域上下文 | **按需精简切片**：审查员与验证员仅接收验收标准，不灌入长篇 SPEC 全文 |
 | **会话状态保持** | 每次子角色均派发崭新会话 | **Builder 会话复用**：跨轮次保持 Builder 对话上下文，自然传递评审反馈 |
 | **Token 消耗** | 标准消耗基线 | 💰 **大幅削减 40%~60% Token 开销**，极致践行缓存前缀纪律 |
+
+<details>
+<summary><b>🔍 查看标准版全量架构图（双盲严审、全规格注入）</b></summary>
+<p align="center">
+  <img src="assets/orchestrator-standard.svg" alt="Orchestrator 标准版全量架构图" width="100%" />
+</p>
+</details>
+
+<details open>
+<summary><b>⚡ 查看轻量版优化架构图（Reviewer 1+1 弹性复审、上下文精简切片）</b></summary>
+<p align="center">
+  <img src="assets/orchestrator-lite.svg" alt="Orchestrator 轻量版架构图" width="100%" />
+</p>
+</details>
 
 ---
 
@@ -118,32 +132,9 @@ bunx github:wray-lee/orchestrator --path /你的自定义路径/skills
 
 ## 🔄 生命周期与状态机
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ 1. Phase -1: 领域深度萃取 (grill-with-docs)                                 │
-│    • 探索代码库客观现状，针对架构决策与权衡与用户展开深度对齐                  │
-│    • 生成权威 CONTEXT.md 与 docs/adr/ 架构决策记录                           │
-│    • 🔒 用户确认门控（用户确认后，后续全程 100% 全自治，无须任何额外交互）    │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│ 2. Phase 0: 规格制定与 DAG 工单拆分 (全自治)                               │
-│    • 0.1 to-spec: 形成垂直示踪弹规格（问题定义、解法、测试缝隙与 ADR）      │
-│    • 0.2 to-tickets: 生成拓扑有序的非线性 TICKET_DAG 工单依赖网             │
-│    • 自动化校验环依赖并进行同层文件冲突隔离                                  │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│ 3. Phase 1: 流式闭环工单执行与质量门禁                                       │
-│    • @scout：高复杂度工单自动前置勘探上下文                                 │
-│    • @builder：依据 tdd 与 codebase-design 编写业务实现                    │
-│    • @validator：严格执行项目对应的 VALIDATION_CMD 测试命令                 │
-│    • 审查节点：独立双盲复审，阻断问题（BLOCKER）触发返工，非阻断问题递延优化 │
-│    • 流式推进：前置依赖完成立即解锁后续票，多路并行流水推进                  │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-                                🚀 最终验收交付
-```
+<p align="center">
+  <img src="assets/lifecycle.svg" alt="Orchestrator 完整生命周期状态机" width="100%" />
+</p>
 
 ---
 

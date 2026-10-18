@@ -19,7 +19,7 @@
 <br/>
 
 <p align="center">
-  <img src="assets/orchestrator-flow.svg" alt="Orchestrator Flow Architecture" width="100%" />
+  <img src="assets/orchestrator-standard.svg" alt="Orchestrator Architecture" width="100%" />
 </p>
 
 </div>
@@ -56,6 +56,20 @@ This repository ships **two editions** designed for different context and token 
 | **Context Injection** | Comprehensive specification injection | **Selective Slicing**: Reviewers and Validators only receive ticket acceptance criteria, not full specs |
 | **Session Continuity** | Fresh sessions per sub-role | **Builder Session Reuse**: Keeps builder conversation live, passing feedback naturally |
 | **Token Economy** | Standard baseline | 💰 **Saves 40%–60% tokens** via prompt-cache prefix disciplines |
+
+<details>
+<summary><b>🔍 View Standard Edition Architecture (Full Double-Blind & Exhaustive)</b></summary>
+<p align="center">
+  <img src="assets/orchestrator-standard.svg" alt="Orchestrator Standard Edition Architecture" width="100%" />
+</p>
+</details>
+
+<details open>
+<summary><b>⚡ View Lite Edition Architecture (Token-Optimized & Reviewer 1+1)</b></summary>
+<p align="center">
+  <img src="assets/orchestrator-lite.svg" alt="Orchestrator Lite Edition Architecture" width="100%" />
+</p>
+</details>
 
 ---
 
@@ -118,33 +132,9 @@ Then reload plugins inside Claude Code (or restart your session):
 
 ## 🔄 Lifecycle: How It Works
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ 1. Phase -1: Domain Extraction (grill-with-docs)                           │
-│    • Explores repo facts & grills user for architecture decisions            │
-│    • Produces CONTEXT.md & docs/adr/                                        │
-│    • 🔒 Human Confirmation Gate (User says "proceed", zero input afterward) │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│ 2. Phase 0: Specification & Ticketing (Fully Autonomous)                   │
-│    • 0.1 to-spec: Builds tracer-bullet spec (problem, solution, seams)      │
-│    • 0.2 to-tickets: Generates topological TICKET_DAG with vertical slices  │
-│    • Validates DAG against cyclic dependencies and file modification races  │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│ 3. Phase 1: Streaming Closed-Loop Ticket Execution                          │
-│    • @scout (on complexity ≥ 3) sweeps codebase context                    │
-│    • @builder develops implementation via tdd & codebase-design             │
-│    • @validator executes project VALIDATION_CMD                             │
-│    • Reviewers conduct double-blind code review                              │
-│    • Zero BLOCKER guarantee: BLOCKERs trigger rework; MINORs fix-forward    │
-│    • Streaming advance: downstream tickets start as soon as deps resolve    │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-                                🚀 Delivered
-```
+<p align="center">
+  <img src="assets/lifecycle.svg" alt="Orchestrator Lifecycle State Machine" width="100%" />
+</p>
 
 ---
 
