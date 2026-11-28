@@ -5,10 +5,20 @@
   "bin": {
     "orchestrator": "./install.js"
   },
+  "scripts": {
+    "build": "tsc"
+  },
   "files": [
     "install.js",
+    "install.ts",
+    "tsconfig.json",
     "orchestrator",
-    "orchestrator-lite"
+    "orchestrator-v2",
+    "orchestrator-v2-lite"
   ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
   "license": "MIT"
 }

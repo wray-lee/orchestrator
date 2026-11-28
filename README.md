@@ -144,10 +144,14 @@ Then reload plugins inside Claude Code (or restart your session):
 orchestrator/
 ├── orchestrator/
 │   └── SKILL.md          # Standard edition skill definition (/orchestrator)
-├── orchestrator-lite/
+├── orchestrator-v2/
 │   └── SKILL.md          # Token-optimized edition skill definition (/orchestrator-lite)
-├── install.js            # Clean installer executed by bunx / npx
-├── package.json          # CLI executable definition for bunx / npx
+├── orchestrator-v2-lite/
+│   └── SKILL.md          # Main-adjudicated lightweight skill (/orchestrator-v2-lite)
+├── install.ts            # Clean installer source (TypeScript)
+├── install.js            # Compiled CLI entrypoint for bunx / npx
+├── tsconfig.json         # TypeScript compiler config
+├── package.json          # CLI executable & build definition
 ├── LICENSE               # MIT License
 ├── assets/               # Architecture vector SVG diagrams
 │   ├── lifecycle.svg

@@ -139,10 +139,14 @@ Claude Code ターミナルでプラグインをリロードします（また�
 orchestrator/
 ├── orchestrator/
 │   └── SKILL.md          # 標準版スキル定義 (/orchestrator)
-├── orchestrator-lite/
+├── orchestrator-v2/
 │   └── SKILL.md          # 軽量版スキル定義 (/orchestrator-lite)
-├── install.js            # bunx / npx 実行用クリーンインストーラー
-├── package.json          # パッケージ定義
+├── orchestrator-v2-lite/
+│   └── SKILL.md          # メイン裁定軽量版スキル定義 (/orchestrator-v2-lite)
+├── install.ts            # インストーラー TypeScript ソース
+├── install.js            # bunx / npx 用コンパイル済みエントリポイント
+├── tsconfig.json         # TypeScript コンパイル設定
+├── package.json          # パッケージ・ビルド定義
 ├── LICENSE               # MIT ライセンス
 ├── assets/               # 構成図SVG
 │   ├── lifecycle.svg
