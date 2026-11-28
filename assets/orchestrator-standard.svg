@@ -1,230 +1,183 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 540" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 530" width="100%" height="100%">
   <defs>
-    <!-- Background -->
-    <linearGradient id="std-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0f19" />
-      <stop offset="50%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#080c14" />
-    </linearGradient>
-
-    <!-- Card Background -->
-    <linearGradient id="card-std" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
-    </linearGradient>
-
-    <!-- Connectors -->
-    <linearGradient id="flow-std" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8b5cf6" />
-      <stop offset="50%" stop-color="#0ea5e9" />
-      <stop offset="100%" stop-color="#10b981" />
-    </linearGradient>
-    <linearGradient id="rework-std" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#f43f5e" />
-      <stop offset="100%" stop-color="#eab308" />
-    </linearGradient>
-
-    <!-- Glows -->
-    <filter id="glow-p1-std" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8b5cf6" flood-opacity="0.3" />
-    </filter>
-    <filter id="glow-p2-std" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0284c7" flood-opacity="0.3" />
-    </filter>
-    <filter id="glow-p3-std" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10b981" flood-opacity="0.3" />
-    </filter>
-    <filter id="glow-rework" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#f43f5e" flood-opacity="0.4" />
-    </filter>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#27272a" />
+    </pattern>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#52525b" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#818cf8" />
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#f87171" />
+    </marker>
   </defs>
 
   <style>
-    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .title { font-weight: 700; fill: #ffffff; }
-    .subtitle { font-weight: 400; fill: #94a3b8; font-size: 11px; }
-    .phase-badge { font-weight: 800; font-size: 11px; }
-    .badge-text { font-weight: 600; font-size: 10px; }
-    .card-text { font-size: 11px; fill: #cbd5e1; font-weight: 450; }
-    .highlight-text { font-size: 11px; font-weight: 600; fill: #38bdf8; }
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .kicker { font-size: 10px; font-weight: 600; fill: #71717a; letter-spacing: 0.08em; }
+    .h1 { font-size: 15px; font-weight: 600; fill: #fafafa; }
+    .h2 { font-size: 12.5px; font-weight: 600; fill: #f4f4f5; }
+    .body { font-size: 11px; font-weight: 400; fill: #a1a1aa; }
+    .code { font-size: 10.5px; font-weight: 500; fill: #d4d4d8; }
+    .tag { font-size: 10px; font-weight: 500; fill: #a1a1aa; }
   </style>
 
-  <!-- Canvas Outer Background -->
-  <rect width="1060" height="540" rx="16" fill="url(#std-bg)" stroke="#334155" stroke-width="1.5" />
+  <!-- Canvas -->
+  <rect width="1060" height="530" rx="12" fill="#09090b" stroke="#27272a" stroke-width="1" />
+  <rect x="1" y="1" width="1058" height="528" rx="11" fill="url(#dot-grid)" opacity="0.65" />
 
-  <!-- Title Bar Banner -->
-  <g transform="translate(35, 20)">
-    <rect x="0" y="0" width="135" height="24" rx="12" fill="#2e1065" stroke="#8b5cf6" stroke-width="1.2" />
-    <text x="67" y="16" class="font-sans phase-badge" fill="#e9d5ff" text-anchor="middle">STANDARD / FULL</text>
-    <text x="150" y="18" class="font-sans title" font-size="16">🧭 Orchestrator Standard Edition</text>
-    <text x="430" y="18" class="font-sans subtitle" font-size="12">Exhaustive Double-Blind Review • MAX_ITER = 10 • Full Spec Context</text>
+  <!-- Top Bar -->
+  <g transform="translate(36, 22)">
+    <rect x="0" y="0" width="114" height="22" rx="4" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="12" cy="11" r="3" fill="#818cf8" />
+    <text x="64" y="15" class="mono tag" fill="#d4d4d8" text-anchor="middle">STANDARD</text>
+    <text x="128" y="16" class="sans h1">Orchestrator Standard Edition</text>
+    <text x="364" y="16" class="mono tag" fill="#71717a">Exhaustive Double-Blind Review · MAX_ITER = 10 · Full Spec Context</text>
   </g>
+  <line x1="36" y1="54" x2="1024" y2="54" stroke="#18181b" stroke-width="1" />
 
-  <!-- Connectors between Columns -->
-  <!-- Col 1 -> Col 2 -->
-  <path d="M 315 255 L 355 255" fill="none" stroke="#8b5cf6" stroke-width="2.5" />
-  <polygon points="355,255 345,250 345,260" fill="#8b5cf6" />
-
-  <!-- Col 2 -> Col 3 -->
-  <path d="M 635 255 L 675 255" fill="none" stroke="#0ea5e9" stroke-width="2.5" />
-  <polygon points="675,255 665,250 665,260" fill="#0ea5e9" />
+  <!-- Column Connectors -->
+  <line x1="316" y1="274" x2="352" y2="274" stroke="#818cf8" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+  <line x1="636" y1="274" x2="672" y2="274" stroke="#52525b" stroke-width="1.4" marker-end="url(#arrow-muted)" />
 
   <!-- ==================== COLUMN 1: PHASE -1 ==================== -->
-  <g transform="translate(35, 60)" filter="url(#glow-p1-std)">
-    <rect width="280" height="420" rx="14" fill="url(#card-std)" stroke="#8b5cf6" stroke-width="1.8" />
+  <g transform="translate(36, 68)">
+    <rect width="280" height="414" rx="10" fill="#111114" stroke="#27272a" stroke-width="1" />
+    <rect x="0" y="14" width="2.5" height="54" rx="1.25" fill="#818cf8" />
 
-    <!-- Header -->
-    <rect x="16" y="16" width="75" height="20" rx="10" fill="#4c1d95" />
-    <text x="53" y="30" class="font-sans phase-badge" fill="#e9d5ff" text-anchor="middle">PHASE -1</text>
-    <text x="16" y="58" class="font-sans title" font-size="15">Domain Extraction</text>
-    <text x="16" y="74" class="font-sans subtitle">grill-with-docs alignment</text>
+    <text x="18" y="28" class="mono kicker" fill="#818cf8">PHASE -1</text>
+    <text x="18" y="48" class="sans h1">Domain Extraction</text>
+    <text x="18" y="65" class="mono tag" fill="#71717a">grill-with-docs alignment</text>
+    <line x1="18" y1="78" x2="262" y2="78" stroke="#1f1f24" stroke-width="1" />
 
-    <line x1="16" y1="86" x2="264" y2="86" stroke="#334155" stroke-width="1" />
+    <text x="18" y="100" class="sans body">· Scans codebase for facts &amp; baseline</text>
+    <text x="18" y="119" class="sans body">· Grills user on architecture trade-offs</text>
+    <text x="18" y="138" class="sans body">· Produces <tspan class="mono" fill="#d4d4d8">CONTEXT.md</tspan> &amp; <tspan class="mono" fill="#d4d4d8">docs/adr/</tspan></text>
 
-    <!-- Items -->
-    <text x="16" y="110" class="font-sans card-text">• Scans codebase for facts &amp; baseline</text>
-    <text x="16" y="130" class="font-sans card-text">• Grills user on architecture decisions</text>
-    <text x="16" y="150" class="font-sans card-text">• Produces CONTEXT.md &amp; docs/adr/</text>
-
-    <!-- Context Injection Policy Box -->
-    <g transform="translate(16, 175)">
-      <rect width="248" height="75" rx="8" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1" />
-      <text x="12" y="22" class="font-sans title" font-size="12" fill="#e9d5ff">📄 Full Context Injection</text>
-      <text x="12" y="40" class="font-sans subtitle" font-size="10.5">Full CONTEXT.md injected into</text>
-      <text x="12" y="56" class="font-sans subtitle" font-size="10.5">all downstream subagents.</text>
+    <!-- Full Context Box -->
+    <g transform="translate(18, 162)">
+      <rect width="244" height="78" rx="6" fill="#18181b" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="24" class="sans h2">Full Context Injection</text>
+      <text x="14" y="43" class="sans body">Full <tspan class="mono" fill="#d4d4d8">CONTEXT.md</tspan> passed into</text>
+      <text x="14" y="59" class="sans body">all downstream subagents.</text>
     </g>
 
-    <!-- Human Confirmation Gate Box -->
-    <g transform="translate(16, 265)">
-      <rect width="248" height="135" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4 4" />
-      <text x="12" y="24" class="font-sans title" font-size="13" fill="#f5d0fe">🔒 Human Confirmation Gate</text>
-      <text x="12" y="46" class="font-sans card-text" font-size="10.5">User confirms architectural scope.</text>
-      <text x="12" y="66" class="font-sans card-text" font-size="10.5" fill="#fbcfe8">Once confirmed by user:</text>
-      <text x="12" y="86" class="font-sans highlight-text" fill="#a7f3d0">➔ 100% Fully Autonomous</text>
-      <text x="12" y="104" class="font-sans subtitle" font-size="10">Zero human intervention needed</text>
-      <text x="12" y="118" class="font-sans subtitle" font-size="10">for all remaining phases.</text>
+    <!-- Human Gate Box -->
+    <g transform="translate(18, 254)">
+      <rect width="244" height="142" rx="6" fill="#141418" stroke="#3f3f46" stroke-width="1" stroke-dasharray="4 3" />
+      <circle cx="20" cy="24" r="3" fill="#818cf8" />
+      <text x="30" y="28" class="sans h2">Human Confirmation Gate</text>
+      <text x="14" y="50" class="sans body">User confirms architectural scope.</text>
+      <line x1="14" y1="64" x2="230" y2="64" stroke="#1f1f24" stroke-width="1" />
+      <text x="14" y="84" class="sans body" fill="#d4d4d8">Once confirmed:</text>
+      <text x="14" y="103" class="mono code" fill="#34d399">-&gt; 100% Fully Autonomous</text>
+      <text x="14" y="122" class="sans body" fill="#71717a">Zero human intervention thereafter.</text>
     </g>
   </g>
 
   <!-- ==================== COLUMN 2: PHASE 0 ==================== -->
-  <g transform="translate(355, 60)" filter="url(#glow-p2-std)">
-    <rect width="280" height="420" rx="14" fill="url(#card-std)" stroke="#0ea5e9" stroke-width="1.8" />
+  <g transform="translate(356, 68)">
+    <rect width="280" height="414" rx="10" fill="#111114" stroke="#27272a" stroke-width="1" />
+    <rect x="0" y="14" width="2.5" height="54" rx="1.25" fill="#38bdf8" />
 
-    <!-- Header -->
-    <rect x="16" y="16" width="70" height="20" rx="10" fill="#0369a1" />
-    <text x="51" y="30" class="font-sans phase-badge" fill="#e0f2fe" text-anchor="middle">PHASE 0</text>
-    <text x="16" y="58" class="font-sans title" font-size="15">Spec &amp; DAG Ticketing</text>
-    <text x="16" y="74" class="font-sans subtitle">Zero-human planning state machine</text>
-
-    <line x1="16" y1="86" x2="264" y2="86" stroke="#334155" stroke-width="1" />
+    <text x="18" y="28" class="mono kicker" fill="#38bdf8">PHASE 0</text>
+    <text x="18" y="48" class="sans h1">Spec &amp; DAG Ticketing</text>
+    <text x="18" y="65" class="mono tag" fill="#71717a">zero-human planning state machine</text>
+    <line x1="18" y1="78" x2="262" y2="78" stroke="#1f1f24" stroke-width="1" />
 
     <!-- 0.1 to-spec -->
-    <g transform="translate(16, 100)">
-      <rect width="248" height="65" rx="8" fill="#0c4a6e" stroke="#0ea5e9" stroke-width="1" />
-      <text x="12" y="20" class="font-sans title" font-size="12">0.1 to-spec</text>
-      <text x="12" y="38" class="font-sans card-text" font-size="10.5">Tracer-bullet spec issue with seams,</text>
-      <text x="12" y="52" class="font-sans card-text" font-size="10.5">testing decisions, and ADR tracking.</text>
+    <g transform="translate(18, 94)">
+      <rect width="244" height="68" rx="6" fill="#18181b" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="23" class="mono h2">0.1 to-spec</text>
+      <text x="14" y="42" class="sans body">Tracer-bullet spec with seams,</text>
+      <text x="14" y="57" class="sans body">testing strategy, and ADR links.</text>
     </g>
 
     <!-- 0.2 to-tickets -->
-    <g transform="translate(16, 175)">
-      <rect width="248" height="135" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1" />
-      <text x="12" y="20" class="font-sans title" font-size="12">0.2 to-tickets (TICKET_DAG)</text>
-      <text x="12" y="38" class="font-sans card-text" font-size="10.5">Vertical tracer-bullet ticket slices.</text>
+    <g transform="translate(18, 174)">
+      <rect width="244" height="132" rx="6" fill="#18181b" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="23" class="mono h2">0.2 to-tickets <tspan fill="#71717a" font-size="10.5">(TICKET_DAG)</tspan></text>
+      <text x="14" y="41" class="sans body">Vertical tracer-bullet ticket slices.</text>
 
-      <!-- Mini DAG preview -->
-      <g transform="translate(18, 52)">
-        <rect x="0" y="2" width="46" height="20" rx="4" fill="#075985" />
-        <text x="23" y="15" class="font-mono" font-size="8.5" fill="#e0f2fe" text-anchor="middle">#1 Base</text>
-        <line x1="46" y1="12" x2="68" y2="4" stroke="#64748b" stroke-width="1.2" />
-        <line x1="46" y1="12" x2="68" y2="20" stroke="#64748b" stroke-width="1.2" />
-        <rect x="68" y="-6" width="46" height="18" rx="4" fill="#065f46" />
-        <text x="91" y="6" class="font-mono" font-size="8.5" fill="#a7f3d0" text-anchor="middle">#2 ModA</text>
-        <rect x="68" y="14" width="46" height="18" rx="4" fill="#065f46" />
-        <text x="91" y="26" class="font-mono" font-size="8.5" fill="#a7f3d0" text-anchor="middle">#3 ModB</text>
-        <line x1="114" y1="4" x2="136" y2="12" stroke="#64748b" stroke-width="1.2" />
-        <line x1="114" y1="20" x2="136" y2="12" stroke="#64748b" stroke-width="1.2" />
-        <rect x="136" y="2" width="46" height="20" rx="4" fill="#881337" />
-        <text x="159" y="15" class="font-mono" font-size="8.5" fill="#fecdd3" text-anchor="middle">#4 Final</text>
+      <!-- Clean Mini DAG -->
+      <g transform="translate(18, 54)">
+        <rect x="0" y="6" width="48" height="20" rx="4" fill="#09090b" stroke="#3f3f46" stroke-width="1" />
+        <text x="24" y="19" class="mono" font-size="9" fill="#e4e4e7" text-anchor="middle">#1 Base</text>
+        <path d="M 48 16 L 64 6 M 48 16 L 64 26" fill="none" stroke="#52525b" stroke-width="1" />
+        <rect x="64" y="-4" width="52" height="18" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+        <text x="90" y="8" class="mono" font-size="9" fill="#34d399" text-anchor="middle">#2 ModA</text>
+        <rect x="64" y="18" width="52" height="18" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+        <text x="90" y="30" class="mono" font-size="9" fill="#34d399" text-anchor="middle">#3 ModB</text>
+        <path d="M 116 6 L 132 16 M 116 26 L 132 16" fill="none" stroke="#52525b" stroke-width="1" />
+        <rect x="132" y="6" width="52" height="20" rx="4" fill="#09090b" stroke="#3f3f46" stroke-width="1" />
+        <text x="158" y="19" class="mono" font-size="9" fill="#38bdf8" text-anchor="middle">#4 Final</text>
       </g>
 
-      <text x="12" y="105" class="font-sans subtitle" font-size="10">• Cycle detection validation</text>
-      <text x="12" y="120" class="font-sans subtitle" font-size="10">• File modification isolation</text>
+      <text x="14" y="106" class="sans body" font-size="10">· Topological cycle detection</text>
+      <text x="14" y="121" class="sans body" font-size="10">· Same-file write isolation</text>
     </g>
 
-    <!-- Complexity Gate -->
-    <g transform="translate(16, 320)">
-      <rect width="248" height="80" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1" />
-      <text x="12" y="22" class="font-sans title" font-size="12">Scout Trigger Gate</text>
-      <text x="12" y="42" class="font-sans card-text" font-size="10.5">complexity_score ≥ 3 triggers @scout</text>
-      <text x="12" y="60" class="font-sans subtitle" font-size="10">Deep context sweep before building</text>
+    <!-- Scout Gate -->
+    <g transform="translate(18, 318)">
+      <rect width="244" height="78" rx="6" fill="#141418" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="23" class="sans h2">Scout Trigger Gate</text>
+      <text x="14" y="42" class="mono code" fill="#d4d4d8">complexity &gt;= 3 -&gt; @scout</text>
+      <text x="14" y="60" class="sans body" fill="#71717a">Deep context sweep before building</text>
     </g>
   </g>
 
   <!-- ==================== COLUMN 3: PHASE 1 ==================== -->
-  <g transform="translate(675, 60)" filter="url(#glow-p3-std)">
-    <rect width="280" height="420" rx="14" fill="url(#card-std)" stroke="#10b981" stroke-width="1.8" />
+  <g transform="translate(676, 68)">
+    <rect width="280" height="414" rx="10" fill="#111114" stroke="#27272a" stroke-width="1" />
+    <rect x="0" y="14" width="2.5" height="54" rx="1.25" fill="#34d399" />
 
-    <!-- Header -->
-    <rect x="16" y="16" width="70" height="20" rx="10" fill="#065f46" />
-    <text x="51" y="30" class="font-sans phase-badge" fill="#a7f3d0" text-anchor="middle">PHASE 1</text>
-    <text x="16" y="58" class="font-sans title" font-size="15">Closed-Loop Ticket Cycle</text>
-    <text x="16" y="74" class="font-sans subtitle">Full double-blind verification</text>
+    <text x="18" y="28" class="mono kicker" fill="#34d399">PHASE 1</text>
+    <text x="18" y="48" class="sans h1">Closed-Loop Execution</text>
+    <text x="18" y="65" class="mono tag" fill="#71717a">full double-blind verification</text>
+    <line x1="18" y1="78" x2="262" y2="78" stroke="#1f1f24" stroke-width="1" />
 
-    <line x1="16" y1="86" x2="264" y2="86" stroke="#334155" stroke-width="1" />
+    <!-- Builder & Validator -->
+    <g transform="translate(18, 94)">
+      <rect width="118" height="44" rx="6" fill="#18181b" stroke="#27272a" stroke-width="1" />
+      <text x="12" y="19" class="mono h2">@builder</text>
+      <text x="12" y="34" class="sans body" font-size="10">TDD + code design</text>
 
-    <!-- Builder & Validator Nodes -->
-    <g transform="translate(16, 96)">
-      <rect width="118" height="38" rx="6" fill="#14532d" stroke="#22c55e" stroke-width="1" />
-      <text x="10" y="16" class="font-sans title" font-size="11">🔨 @builder</text>
-      <text x="10" y="29" class="font-sans subtitle" font-size="9">tdd + code design</text>
-
-      <rect x="130" y="0" width="118" height="38" rx="6" fill="#0f766e" stroke="#14b8a6" stroke-width="1" />
-      <text x="140" y="16" class="font-sans title" font-size="11">🧪 @validator</text>
-      <text x="140" y="29" class="font-sans subtitle" font-size="9">VALIDATION_CMD</text>
+      <rect x="126" y="0" width="118" height="44" rx="6" fill="#18181b" stroke="#27272a" stroke-width="1" />
+      <text x="138" y="19" class="mono h2">@validator</text>
+      <text x="138" y="34" class="mono tag" font-size="9.5">VALIDATION_CMD</text>
     </g>
 
-    <!-- Full Double-Blind Review Box -->
-    <g transform="translate(16, 146)">
-      <rect width="248" height="92" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3" />
-      <text x="12" y="20" class="font-sans title" font-size="12">⚖️ Full Double-Blind Review</text>
-      <text x="12" y="38" class="font-sans highlight-text" font-size="10.5">Reviewer A + Reviewer B (Both)</text>
-      <text x="12" y="54" class="font-sans card-text" font-size="10">Both reviewers audit EVERY ticket</text>
-      <text x="12" y="68" class="font-sans card-text" font-size="10">independently without seeing</text>
-      <text x="12" y="82" class="font-sans card-text" font-size="10">each other's reviews.</text>
+    <!-- Double-Blind Review -->
+    <g transform="translate(18, 150)">
+      <rect width="244" height="90" rx="6" fill="#18181b" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="22" class="sans h2">Full Double-Blind Review</text>
+      <text x="14" y="40" class="mono code" fill="#38bdf8">Reviewer A + Reviewer B</text>
+      <text x="14" y="58" class="sans body">Both audit every ticket independently</text>
+      <text x="14" y="74" class="sans body">without seeing each other's output.</text>
     </g>
 
-    <!-- Arbiter Box -->
-    <g transform="translate(16, 250)">
-      <rect width="248" height="150" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.3" />
-      <text x="12" y="22" class="font-sans title" font-size="12" fill="#34d399">🎯 Delivery Arbiter</text>
-      <text x="12" y="42" class="font-sans card-text" font-size="10.5">• Max Iterations: <tspan fill="#f59e0b" font-weight="700">10 rounds</tspan></text>
-      <text x="12" y="60" class="font-sans card-text" font-size="10.5">• Blocker &gt; 0 ➔ Full Rework</text>
-      <text x="12" y="78" class="font-sans card-text" font-size="10.5">• Minor/Major ➔ Fix-forward</text>
-      <line x1="12" y1="90" x2="236" y2="90" stroke="#14532d" stroke-width="1" />
-      <text x="12" y="108" class="font-sans highlight-text" fill="#6ee7b7" font-size="10.5">✔ Zero Blocker Guarantee</text>
-      <text x="12" y="126" class="font-sans subtitle" font-size="10">Streaming advance: downstream</text>
-      <text x="12" y="140" class="font-sans subtitle" font-size="10">tickets run immediately.</text>
+    <!-- Delivery Arbiter -->
+    <g transform="translate(18, 252)">
+      <rect width="244" height="144" rx="6" fill="#141418" stroke="#3f3f46" stroke-width="1" />
+      <text x="14" y="23" class="sans h2">Delivery Arbiter</text>
+      <text x="14" y="43" class="sans body">· Max iterations: <tspan class="mono" fill="#fafafa">10 rounds</tspan></text>
+      <text x="14" y="61" class="sans body">· Blocker &gt; 0 <tspan class="mono" fill="#f87171">-&gt; Full Rework</tspan></text>
+      <text x="14" y="79" class="sans body">· Minor / Major <tspan class="mono" fill="#a1a1aa">-&gt; Fix-forward</tspan></text>
+      <line x1="14" y1="92" x2="230" y2="92" stroke="#1f1f24" stroke-width="1" />
+      <text x="14" y="110" class="mono code" fill="#34d399">Zero Blocker Guarantee</text>
+      <text x="14" y="128" class="sans body" fill="#71717a">Downstream DAG unblocks immediately.</text>
     </g>
   </g>
 
-  <!-- ==================== REWORK LOOP (RENDERED ON TOP) ==================== -->
-  <g filter="url(#glow-rework)">
-    <!-- Path from Arbiter (y=375) back up to Reviewer (y=210) -->
-    <path d="M 955 375 L 985 375 Q 1005 375 1005 340 L 1005 245 Q 1005 210 985 210 L 955 210"
-          fill="none" stroke="url(#rework-std)" stroke-width="2.2" stroke-dasharray="5 4" />
-    <polygon points="955,210 965,205 965,215" fill="#f43f5e" />
+  <!-- Rework Loop (Right Gutter) -->
+  <path d="M 956 382 L 996 382 L 996 263 L 958 263"
+        fill="none" stroke="#f87171" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-coral)" />
+  <rect x="964" y="312" width="64" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+  <text x="996" y="327" class="mono tag" fill="#f87171" text-anchor="middle">rework</text>
 
-    <!-- Badge pill placed completely outside Column 3, 100% visible -->
-    <rect x="965" y="278" width="76" height="22" rx="11" fill="#450a0a" stroke="#f43f5e" stroke-width="1.2" />
-    <text x="1003" y="293" class="font-sans badge-text" font-size="10" fill="#fca5a5" text-anchor="middle">↻ Rework</text>
-  </g>
-
-  <!-- Bottom Banner -->
-  <g transform="translate(35, 498)">
-    <text x="495" y="14" class="font-sans badge-text" font-size="11" fill="#64748b" text-anchor="middle">
-      Ideal for: Large Greenfield Systems • Critical Security Audits • Rigorous Scientific Research
-    </text>
-  </g>
+  <!-- Footer -->
+  <text x="530" y="508" class="mono kicker" text-anchor="middle">IDEAL FOR: LARGE GREENFIELD SYSTEMS · CRITICAL SECURITY AUDITS · RIGOROUS RESEARCH</text>
 </svg>
