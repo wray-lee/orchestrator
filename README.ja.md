@@ -30,7 +30,7 @@
 
 **Orchestrator** は、[Claude Code](https://docs.anthropic.com/en/docs/claude-code) のための完全自律型エンジニアリングルータースキルです。実績ある [mattpocock-skills](https://github.com/mattpocock) のワークフロー（`grill-with-docs` → `to-spec` → `to-tickets` → `tdd`）を基盤に、領域抽出からチケットDAGの実行、自動手戻し、最終検証までのステートマシンを統括します。
 
-> ⚠️ **重要（前提プラグイン）**：本スキルは Matt Pocock 氏の `mattpocock-skills` をサブスキルとして呼び出します。利用前に必ずインストールしてください。
+> ⚠️ **前提プラグインについて**：`/orchestrator`（標準版）および `/orchestrator-lite`（`orchestrator-v2`）は Matt Pocock 氏の `mattpocock-skills` をサブスキルとして呼び出すため、事前にインストールしてください。`/orchestrator-v2-lite` は **完全スタンドアロン** で動作し、外部プラグインは不要です。
 
 ### 🏆 コア4大原則
 
@@ -41,16 +41,17 @@
 
 ---
 
-## ⚡ 2つのエディション：標準版 (`main`) vs 軽量版 (`orchestrator-lite`)
+## ⚡ 3つのエディション：標準版 (`main`) vs 軽量版 (`orchestrator-v2`) vs メイン裁定軽量版 (`orchestrator-v2-lite`)
 
-| 比較項目 | 🧭 `/orchestrator` (標準版 / Main) | ⚡ `/orchestrator-lite` (Token最適化版) |
-|:---|:---|:---|
-| **推奨ユースケース** | 新規大規模システム開発、高難度セキュリティ研究 | 日常的な機能追加、バグ修正、Tokenコスト重視の環境 |
-| **レビュー方針** | 全チケットに対して完全二重盲検（Reviewer A + B） | **Reviewer 1+1**：通常はAのみ、BLOCKER検出時や高難度時のみBを動的起動 |
-| **最大イテレーション** | 1チケットあたり最大 `MAX_ITER = 10` 回 | 1チケットあたり最大 `MAX_ITER = 6` 回（30%/50%/70%での段階的介入） |
-| **コンテキスト制御** | 仕様書全体のフルコンテキストを注入 | **必要最低限のスライシング**：受入基準のみを抽出して注入 |
-| **セッション管理** | ロールごとにクリーンなセッションを生成 | **Builder 会話継続**：Builderの会話を保持し、フィードバックを自然に伝達 |
-| **Token 消費量** | 標準ベースライン | 💰 **40%〜60% のTokenを削減**（キャッシュ前置規律を徹底） |
+| 比較項目 | 🧭 `/orchestrator` (標準版) | ⚡ `/orchestrator-lite` (`orchestrator-v2`) | 🎯 `/orchestrator-v2-lite` (メイン裁定軽量版) |
+|:---|:---|:---|:---|
+| **推奨ユースケース** | 新規大規模システム開発、高難度セキュリティ研究 | 日常的な機能追加、バグ修正、Tokenコスト重視の開発 | 既存仕様/課題の収束、リリース判定、数値計算・長時間ジョブの検証 |
+| **外部スキル依存** | `mattpocock-skills` 必須 | `mattpocock-skills` 必須 | **依存なし（スタンドアロン）**・プロジェクト契約（`.claude/orchestrator-v2-lite.md` 等）を参照 |
+| **裁定権の所在** | Phase -1 以降は完全自律 | Phase -1 以降は完全自律 | **メインセッションが裁定権を保持**：Reviewer/Gate は所見のみ提示し、メインが `file:line` を確認して判定 |
+| **レビュー方針** | 全チケットで完全二重盲検（Reviewer A + B） | **Reviewer 1+1**：通常は A のみ、BLOCKER や高難度時に B を起動 | **単一 Reviewer（`Check`）+ 放行時 `Gate`**：`前回..HEAD` の diff のみ監査、任意で `CROSS_REVIEW` |
+| **反復・ブレーカー** | 1チケット最大 `MAX_ITER = 10` 回 | 1チケット最大 `MAX_ITER = 6` 回（30%/50%/70% 段階介入） | **3回連続リジェクトでサーキットブレーカー停止**（原因分析を実施） |
+| **コンテキスト・引継** | 仕様書全体のフルコンテキストを注入 | **スライシング** + Builder 会話継続 + キャッシュ前置規律 | **各段クリーンセッション** + **30行以内の引き継ぎブロック** |
+| **検証規律** | `VALIDATION_CMD` | `VALIDATION_CMD` | **本番経路 `REHEARSAL`**（モック/smoke分岐禁止）・**`SANITY`**・**`PREFLIGHT`**・**`TIER`** 分類 |
 
 <details>
 <summary><b>🔍 標準版の構成図を表示（完全二重盲検・網羅的検証）</b></summary>
@@ -72,7 +73,7 @@
 
 ### 1. 必須プラグインのインストール
 
-Orchestrator が依存する `mattpocock-skills` をあらかじめインストールします：
+`/orchestrator` および `/orchestrator-lite`（`orchestrator-v2`）を利用する場合は `mattpocock-skills` をインストールしてください（`/orchestrator-v2-lite` のみ利用する場合は不要です）：
 
 ```bash
 claude plugin install mattpocock-skills
@@ -96,6 +97,9 @@ npx github:wray-lee/orchestrator
 <summary><b>オプション指定</b></summary>
 
 ```bash
+# メイン裁定軽量版（/orchestrator-v2-lite）のみインストール
+bunx github:wray-lee/orchestrator v2-lite
+
 # 軽量版（/orchestrator-lite）のみインストール
 bunx github:wray-lee/orchestrator lite
 
@@ -121,6 +125,9 @@ Claude Code ターミナルでプラグインをリロードします（また�
 
 # 軽量版（1+1レビュー・Token最適化・日常開発向け）
 /orchestrator-lite 認証フローのリファクタリングと単体テストの拡充
+
+# メイン裁定軽量版（Fix → Check → Gate ワークフロー＋本番経路リハーサル＋メインセッション裁定）
+/orchestrator-v2-lite リリース前チェックリストの残ブロッカーをすべて解消してゲート確認を行う
 ```
 
 ---

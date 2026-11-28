@@ -30,10 +30,11 @@
 
 **Orchestrator** 是一套专为 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 设计的工业级全自治闭环主控路由 Skill。它深度集成了业内高度认可的 [mattpocock-skills](https://github.com/mattpocock) 工程工作流（`grill-with-docs` → `to-spec` → `to-tickets` → `tdd`），接管从领域萃取、规格拟定、工单拆分到最终验证交付的完整状态机。
 
-> ⚠️ **前置依赖警告**：Orchestrator 依赖 Matt Pocock 的官方插件提供底层工单、规格及 TDD 支持。在运行 `/orchestrator` 或 `/orchestrator-lite` 之前，务必 **必须** 先安装 `mattpocock-skills`：
+> ⚠️ **前置依赖说明**：`/orchestrator`（标准版）与 `/orchestrator-lite`（`orchestrator-v2`）会调用 Matt Pocock 的官方技能，使用前需先安装 `mattpocock-skills`：
 > ```bash
 > claude plugin install mattpocock-skills
 > ```
+> `/orchestrator-v2-lite` 完全**独立自包含**，不依赖 `mattpocock-skills`，装完即可直接使用。
 
 ### 🏆 核心四大原则
 
@@ -44,18 +45,19 @@
 
 ---
 
-## ⚡ 双版本对比：标准版 (`main`) vs 轻量版 (`orchestrator-lite`)
+## ⚡ 三版本对比：标准版 (`main`) vs 轻量版 (`orchestrator-v2`) vs 主会话裁决版 (`orchestrator-v2-lite`)
 
-本项目同时提供两个版本，以兼顾极致审查深度与 Token 成本控制：
+本项目提供三个版本，分别适配从零研发、日常省 Token 迭代，以及现有项目的强验证收口与放行：
 
-| 维度对比 | 🧭 `/orchestrator` (标准版 / Main) | ⚡ `/orchestrator-lite` (轻量 Token 优化版) |
-|:---|:---|:---|
-| **推荐适用场景** | 复杂全新系统研发、高危安全分析、严谨学术科研 | 日常业务功能开发、常规缺陷修复、对 Token 账单敏感的高频场景 |
-| **代码复审机制** | 每一张工单均执行全量双盲复审（Reviewer A + B） | **Reviewer 1+1 弹性审查**：A 常审；仅在遭遇 BLOCKER 或高复杂度时动态唤醒 B |
-| **最大迭代轮次** | 单票最多允许 `MAX_ITER = 10` 轮 | 单票最多允许 `MAX_ITER = 6` 轮，配合 30%/50%/70% 渐进式干预降级 |
-| **上下文切片** | 注入完整规格文件与全量领域上下文 | **按需精简切片**：审查员与验证员仅接收验收标准，不灌入长篇 SPEC 全文 |
-| **会话状态保持** | 每次子角色均派发崭新会话 | **Builder 会话复用**：跨轮次保持 Builder 对话上下文，自然传递评审反馈 |
-| **Token 消耗** | 标准消耗基线 | 💰 **大幅削减 40%~60% Token 开销**，极致践行缓存前缀纪律 |
+| 维度对比 | 🧭 `/orchestrator` (标准版) | ⚡ `/orchestrator-lite` (`orchestrator-v2`) | 🎯 `/orchestrator-v2-lite` (主会话裁决轻量版) |
+|:---|:---|:---|:---|
+| **推荐适用场景** | 复杂全新系统研发、高危安全分析、严谨学术科研 | 日常业务功能开发、常规缺陷修复、Token 敏感场景 | 已有 spec / 清单的问题收口、发布合并放行、科研数值与长算力任务 |
+| **外部插件依赖** | 依赖 `mattpocock-skills` | 依赖 `mattpocock-skills` | **零外部依赖**（读取 `CLAUDE.md` 指向的项目合同或 `.claude/orchestrator-v2-lite.md`） |
+| **裁决权归属** | Phase -1 后全自治仲裁 | Phase -1 后全自治仲裁 | **裁决权不下放**：Reviewer 与 Gate 只报发现，主会话核对 `file:line` 后定夺阻断或降级待办 |
+| **代码复审机制** | 每张工单全量双盲复审（Reviewer A + B） | **Reviewer 1+1**：A 常审；BLOCKER 或复杂度 ≥ 4 唤醒 B | **单 Reviewer（`Check`）+ 放行终审（`Gate`）**：仅审 `上轮提交..HEAD` diff，可选 `CROSS_REVIEW` |
+| **迭代与熔断** | 单票最多 `MAX_ITER = 10` 轮 | 单票最多 `MAX_ITER = 6` 轮（30%/50%/70% 渐进干预） | **连续 3 轮熔断**：同一问题连拒 3 轮即停下做根因复盘 |
+| **上下文与交接** | 注入完整规格与全量领域上下文 | **按需精简切片** + Builder 会话复用 + 缓存前缀纪律 | **全新会话**隔离每段 + **≤30 行交接块**跨轮传递关键不变量与雷区 |
+| **验证强度** | 项目 `VALIDATION_CMD` | 项目 `VALIDATION_CMD` | **真路径 `REHEARSAL` 彩排**（禁替身/smoke 分支）、**`SANITY`**（量纲/斜率）、**`PREFLIGHT`**、**`TIER`** 分档 |
 
 <details>
 <summary><b>🔍 查看标准版全量架构图（双盲严审、全规格注入）</b></summary>
@@ -77,7 +79,7 @@
 
 ### 1. 前置依赖准备
 
-Orchestrator 依赖 Matt Pocock 的官方插件提供底层工单与规格支持：
+如果你需要使用 `/orchestrator` 或 `/orchestrator-lite`（`orchestrator-v2`），请先安装 Matt Pocock 的官方插件（仅使用 `/orchestrator-v2-lite` 可跳过这一步）：
 
 ```bash
 claude plugin install mattpocock-skills
@@ -101,6 +103,9 @@ npx github:wray-lee/orchestrator
 <summary><b>高级安装参数选项</b></summary>
 
 ```bash
+# 仅安装主会话裁决轻量版 (/orchestrator-v2-lite)
+bunx github:wray-lee/orchestrator v2-lite
+
 # 仅安装轻量版 (/orchestrator-lite)
 bunx github:wray-lee/orchestrator lite
 
@@ -126,6 +131,9 @@ bunx github:wray-lee/orchestrator --path /你的自定义路径/skills
 
 # 轻量版（1+1 审查 + Token 深度优化，适合日常开发）
 /orchestrator-lite 重构用户身份校验模块并补齐单元测试
+
+# 主会话裁决轻量版（Fix → Check → Gate 单 Workflow 闭环 + 真路径彩排 + 主会话核对裁决）
+/orchestrator-v2-lite 收口发布前清单里的剩余阻断项并完成放行检查
 ```
 
 ---

@@ -30,10 +30,11 @@
 
 **Orchestrator** is an industrial-strength autonomous master router skill for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Built on top of the battle-tested [mattpocock-skills](https://github.com/mattpocock) engineering workflow (`grill-with-docs` → `to-spec` → `to-tickets` → `tdd`), it manages the full state machine from domain extraction to final verified delivery.
 
-> ⚠️ **Prerequisite Dependency**: Orchestrator delegates sub-tasks to Matt Pocock's skills. You **must** install `mattpocock-skills` first before running `/orchestrator` or `/orchestrator-lite`:
+> ⚠️ **Prerequisite Note**: `/orchestrator` (Standard) and `/orchestrator-lite` (`orchestrator-v2`) delegate sub-tasks to Matt Pocock's skills, so install `mattpocock-skills` first if you use those two editions:
 > ```bash
 > claude plugin install mattpocock-skills
 > ```
+> `/orchestrator-v2-lite` is completely **standalone** and does not require `mattpocock-skills`.
 
 ### 🏆 Core Principles
 
@@ -44,18 +45,19 @@
 
 ---
 
-## ⚡ Two Flavors: Standard (`main`) vs. Lite (`orchestrator-lite`)
+## ⚡ Three Editions: Standard (`main`) vs. Lite (`orchestrator-v2`) vs. Main-Adjudicated (`orchestrator-v2-lite`)
 
-This repository ships **two editions** designed for different context and token budgets:
+This repository ships **three editions** tailored for different project phases, autonomy styles, and token budgets:
 
-| Dimension | 🧭 `/orchestrator` (Standard / Main) | ⚡ `/orchestrator-lite` (Token-Optimized) |
-|:---|:---|:---|
-| **Best For** | Complex new systems, high-risk security/research projects | Daily feature delivery, routine bug fixes, token-conscious workflows |
-| **Review Strategy** | Full double-blind reviewers on every ticket | **Reviewer 1+1**: Reviewer A by default; Reviewer B triggers only on BLOCKERs or complexity ≥ 4 |
-| **Max Iterations** | `MAX_ITER = 10` per ticket | `MAX_ITER = 6` per ticket with progressive intervention thresholds |
-| **Context Injection** | Comprehensive specification injection | **Selective Slicing**: Reviewers and Validators only receive ticket acceptance criteria, not full specs |
-| **Session Continuity** | Fresh sessions per sub-role | **Builder Session Reuse**: Keeps builder conversation live, passing feedback naturally |
-| **Token Economy** | Standard baseline | 💰 **Saves 40%–60% tokens** via prompt-cache prefix disciplines |
+| Dimension | 🧭 `/orchestrator` (Standard) | ⚡ `/orchestrator-lite` (`orchestrator-v2`) | 🎯 `/orchestrator-v2-lite` (Main-Adjudicated) |
+|:---|:---|:---|:---|
+| **Best For** | Complex greenfield systems, high-risk security/research | Daily features, bug fixes, token-conscious greenfield loops | Hardening an existing spec, release/merge readiness, numerical/research & long-compute jobs |
+| **Dependencies** | Requires `mattpocock-skills` | Requires `mattpocock-skills` | **Standalone** (zero external skill deps; reads project contract knobs) |
+| **Control & Adjudication** | Fully autonomous after Phase -1 | Fully autonomous after Phase -1 | **Main session retains adjudication**: Reviewer & Gate report findings; main session verifies `file:line` to accept or downgrade |
+| **Review Strategy** | Full double-blind reviewers on every ticket | **Reviewer 1+1**: Reviewer A always; Reviewer B triggers on BLOCKERs or complexity ≥ 4 | **Single Reviewer (`Check`) + Release `Gate`**: diff-only audit (`last..HEAD`), optional `CROSS_REVIEW` |
+| **Max Iterations** | `MAX_ITER = 10` per ticket | `MAX_ITER = 6` per ticket (30/50/70% progressive escalation) | **3-round circuit breaker** per item (stops for root-cause postmortem on 3 consecutive rejects) |
+| **Context & Handoff** | Full specification injection | **Selective Slicing** + Builder session reuse + prompt-cache prefix | **Fresh sessions** per stage + **≤30-line handoff block** across rounds |
+| **Verification Discipline** | Project `VALIDATION_CMD` | Project `VALIDATION_CMD` | **Real-path `REHEARSAL`** (no test doubles/smoke branches), **`SANITY`** (units/slopes), **`PREFLIGHT`**, **`TIER`** (Tier 1 vs Tier 2) |
 
 <details>
 <summary><b>🔍 View Standard Edition Architecture (Full Double-Blind & Exhaustive)</b></summary>
@@ -77,7 +79,7 @@ This repository ships **two editions** designed for different context and token 
 
 ### 1. Pre-requisite
 
-Orchestrator relies on Matt Pocock's official skills plugin for domain extraction and specification:
+For `/orchestrator` and `/orchestrator-lite` (`orchestrator-v2`), install Matt Pocock's official skills plugin first (`/orchestrator-v2-lite` works standalone without it):
 
 ```bash
 claude plugin install mattpocock-skills
@@ -101,6 +103,9 @@ npx github:wray-lee/orchestrator
 <summary><b>Optional installation flags</b></summary>
 
 ```bash
+# Install only the Main-Adjudicated lightweight edition (/orchestrator-v2-lite)
+bunx github:wray-lee/orchestrator v2-lite
+
 # Install only the Lite edition (/orchestrator-lite)
 bunx github:wray-lee/orchestrator lite
 
@@ -126,6 +131,9 @@ Then reload plugins inside Claude Code (or restart your session):
 
 # Lite Edition (Token-optimized, 1+1 Reviewer, ideal for day-to-day engineering)
 /orchestrator-lite Refactor the user authentication flow and add comprehensive unit tests
+
+# Main-Adjudicated Edition (Fix → Check → Gate workflow with real-path rehearsal & main-session adjudication)
+/orchestrator-v2-lite Close all remaining blockers on the release checklist before tagging v1.2
 ```
 
 ---
